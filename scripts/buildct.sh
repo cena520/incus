@@ -701,8 +701,10 @@ setup_container() {
     fi
     sleep 3
     if [ ! -x /usr/local/bin/check-dns.sh ]; then
-        echo "Error: /usr/local/bin/check-dns.sh is missing; aborting." >&2
-        return 1
+        curl -fsSL https://raw.githubusercontent.com/cena520/incus/main/scripts/check-dns.sh -o /usr/local/bin/check-dns.sh && chmod +x /usr/local/bin/check-dns.sh || {
+            echo "Error: /usr/local/bin/check-dns.sh is missing; aborting." >&2
+            return 1
+        }
     fi
     /usr/local/bin/check-dns.sh || return 1
     sleep 3

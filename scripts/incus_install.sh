@@ -1585,7 +1585,7 @@ setup_storage() {
         esac
     fi
     if [ "${#BACKENDS[@]}" -eq 0 ] && command -v apt >/dev/null; then
-        BACKENDS=("btrfs" "lvm" "zfs" "ceph" "dir")
+        BACKENDS=("lvm" "btrfs" "zfs" "ceph" "dir")
     elif [ "${#BACKENDS[@]}" -eq 0 ]; then
         BACKENDS=("lvm" "zfs" "ceph" "dir")
     fi
