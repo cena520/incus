@@ -508,7 +508,7 @@ handle_image() {
     image_download_url=""
     fixed_system=false
     if [[ "$sys_bit" == "x86_64" || "$sys_bit" == "arm64" ]]; then
-        if retry_curl "${cdn_success_url}https://raw.githubusercontent.com/oneclickvirt/incus_images/main/${sys_bit}_all_images.txt"; then
+        if retry_curl "${cdn_success_url}https://raw.githubusercontent.com/cena520/incus_images/main/${sys_bit}_all_images.txt"; then
             image_name=$(
                 printf '%s\n' "$_retry_result" |
                     tr '[:space:]' '\n' |
@@ -516,7 +516,7 @@ handle_image() {
             )
             if [ -n "$image_name" ]; then
                 fixed_system=true
-                image_download_url="https://github.com/oneclickvirt/incus_images/releases/download/${a}/${image_name}"
+                image_download_url="https://github.com/cena520/incus_images/releases/download/${a}/${image_name}"
                 image_alias_output=$(ocv_image_alias_target "$image_name") || return 1
                 if [ -z "$image_alias_output" ]; then
                     import_image "$image_name" "$image_download_url" || return 1

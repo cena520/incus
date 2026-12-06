@@ -379,7 +379,7 @@ build_new_containers() {
         local matched_image
         if [[ "$sys_bit" == "x86_64" || "$sys_bit" == "arm64" ]]; then
             matched_image=$(
-                curl -fsSLk -m 10 "${cdn_success_url}https://raw.githubusercontent.com/oneclickvirt/incus_images/main/${sys_bit}_all_images.txt" 2>/dev/null |
+                curl -fsSLk -m 10 "${cdn_success_url}https://raw.githubusercontent.com/cena520/incus_images/main/${sys_bit}_all_images.txt" 2>/dev/null |
                     tr '[:space:]' '\n' |
                     find_matching_image_from_stream
             )

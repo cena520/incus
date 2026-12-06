@@ -552,7 +552,7 @@ get_kvm_images() {
     )
     for api_url in "${api_urls[@]}"; do
         local response
-        if response=$(curl -4 -s -m 6 "${api_url}/repos/oneclickvirt/incus_images/releases/tags/kvm_images") && echo "$response" | jq -e '.assets' >/dev/null 2>&1; then
+        if response=$(curl -4 -s -m 6 "${api_url}/repos/cena520/incus_images/releases/tags/kvm_images") && echo "$response" | jq -e '.assets' >/dev/null 2>&1; then
             echo "$response" | jq -r '.assets[].name'
             return 0
         fi
@@ -593,7 +593,7 @@ handle_image() {
         fi
         if [ -n "$selected_image" ]; then
             fixed_system=true
-            image_download_url="https://github.com/oneclickvirt/incus_images/releases/download/kvm_images/${selected_image}"
+            image_download_url="https://github.com/cena520/incus_images/releases/download/kvm_images/${selected_image}"
             image_alias_output=$(ocv_image_alias_target "${a}${b}") || return 1
             local short_alias="${a}${b}"
             if [ -z "$image_alias_output" ]; then

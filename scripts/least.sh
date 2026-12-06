@@ -387,10 +387,10 @@ create_base_container() {
     # 根据架构选择对应的镜像URL
     local image_url=""
     if [ "$sys_bit" = "arm64" ]; then
-        image_url="https://github.com/oneclickvirt/incus_images/releases/download/debian/debian_11_bullseye_arm64_cloud.zip"
+        image_url="https://github.com/cena520/incus_images/releases/download/debian/debian_11_bullseye_arm64_cloud.zip"
         echo "检测到ARM64架构，使用ARM64镜像"
     elif [ "$sys_bit" = "x86_64" ]; then
-        image_url="https://github.com/oneclickvirt/incus_images/releases/download/debian/debian_11_bullseye_x86_64_cloud.zip"
+        image_url="https://github.com/cena520/incus_images/releases/download/debian/debian_11_bullseye_x86_64_cloud.zip"
         echo "检测到x86_64架构，使用x86_64镜像"
     fi
     # 尝试下载并导入自定义镜像
