@@ -536,9 +536,19 @@ handle_image() {
 import_image() {
     local image_name="$1"
     local image_url="$2"
-    [ -s "$image_name" ] || retry_wget "${cdn_success_url}${image_url}" "$image_name" || return 1
+    local cache_dir="/root/incus_images_cache"
+    mkdir -p "$cache_dir"
+    local cached_file="$cache_dir/$image_name"
+    if [ -s "$image_name" ]; then
+        cp -f -- "$image_name" "$cached_file"
+    elif [ ! -s "$cached_file" ]; then
+        echo "Downloading image via curl: $image_url"
+        curl -fL --retry 3 --connect-timeout 15 --progress-bar "$image_url" -o "${cached_file}.tmp" || { rm -f -- "${cached_file}.tmp"; return 1; }
+        mv -f -- "${cached_file}.tmp" "$cached_file"
+    fi
+    cp -f -- "$cached_file" "$image_name" || return 1
     chmod 755 "$image_name" || return 1
-    unzip "$image_name" || return 1
+    unzip -o "$image_name" || return 1
     rm -f -- "$image_name"
     ocv_import_split_image incus.tar.xz rootfs.squashfs "$image_name" || return 1
     rm -f -- incus.tar.xz rootfs.squashfs
