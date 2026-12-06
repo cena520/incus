@@ -168,7 +168,7 @@ load_instance_ownership() {
         fi
     done
     temporary=$(mktemp "${TMPDIR:-/tmp}/incus-ownership.XXXXXX") || return 1
-    if ! curl -fsSL "https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/instance_ownership.sh" -o "$temporary"; then
+    if ! curl -fsSL "https://raw.githubusercontent.com/cena520/incus/main/scripts/instance_ownership.sh" -o "$temporary"; then
         rm -f -- "$temporary"
         return 1
     fi
@@ -200,7 +200,7 @@ load_image_lookup() {
     done
     if command -v curl >/dev/null 2>&1; then
         helper="/tmp/incus_image_lookup_$$.sh"
-        if curl -fsSLk "${cdn_success_url:-}https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/image_lookup.sh" -o "$helper"; then
+        if curl -fsSLk "${cdn_success_url:-}https://raw.githubusercontent.com/cena520/incus/main/scripts/image_lookup.sh" -o "$helper"; then
             # shellcheck source=/dev/null
             . "$helper"
             rm -f "$helper"
@@ -804,7 +804,7 @@ setup_ssh() {
 
 setup_ssh_bash() {
     if [ ! -f /usr/local/bin/ssh_bash.sh ]; then
-        curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/ssh_bash.sh" -o /usr/local/bin/ssh_bash.sh || return 1
+        curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/cena520/incus/main/scripts/ssh_bash.sh" -o /usr/local/bin/ssh_bash.sh || return 1
         chmod 755 /usr/local/bin/ssh_bash.sh
         dos2unix /usr/local/bin/ssh_bash.sh
     fi
@@ -814,7 +814,7 @@ setup_ssh_bash() {
     incus exec "$name" -- dos2unix ssh_bash.sh || return 1
     incus exec "$name" -- ./ssh_bash.sh "$passwd" || return 1
     if [ ! -f /usr/local/bin/config.sh ]; then
-        curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/config.sh" -o /usr/local/bin/config.sh || return 1
+        curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/cena520/incus/main/scripts/config.sh" -o /usr/local/bin/config.sh || return 1
         chmod 755 /usr/local/bin/config.sh
         dos2unix /usr/local/bin/config.sh
     fi
@@ -932,7 +932,7 @@ refresh_ipv6_helper() {
         return 0
     fi
     temporary=$(mktemp "${target}.tmp.XXXXXX") || return 1
-    if ! curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/build_ipv6_network.sh" -o "$temporary" ||
+    if ! curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/cena520/incus/main/scripts/build_ipv6_network.sh" -o "$temporary" ||
         ! grep -Fqx "$marker" "$temporary"; then
         rm -f -- "$temporary"
         echo "Error: downloaded IPv6 helper is missing the expected version marker." >&2

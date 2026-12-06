@@ -1827,7 +1827,7 @@ setup_iptables_ipv6() {
     if [ ! -f /usr/local/bin/add-ipv6.sh ]; then
         local script_tmp
         script_tmp=$(mktemp /usr/local/bin/add-ipv6.sh.tmp.XXXXXX) || return 1
-        if ! wget "${cdn_success_url}https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/add-ipv6.sh" -O "$script_tmp"; then
+        if ! wget "${cdn_success_url}https://raw.githubusercontent.com/cena520/incus/main/scripts/add-ipv6.sh" -O "$script_tmp"; then
             rm -f -- "$script_tmp"
             _red "Failed to download add-ipv6.sh"
             _red "下载 add-ipv6.sh 失败"
@@ -1839,7 +1839,7 @@ setup_iptables_ipv6() {
     if [ ! -f /etc/systemd/system/add-ipv6.service ]; then
         local service_tmp
         service_tmp=$(mktemp /etc/systemd/system/add-ipv6.service.tmp.XXXXXX) || return 1
-        if ! wget "${cdn_success_url}https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/add-ipv6.service" -O "$service_tmp"; then
+        if ! wget "${cdn_success_url}https://raw.githubusercontent.com/cena520/incus/main/scripts/add-ipv6.service" -O "$service_tmp"; then
             rm -f -- "$service_tmp"
             _red "Failed to download add-ipv6.service"
             _red "下载 add-ipv6.service 失败"

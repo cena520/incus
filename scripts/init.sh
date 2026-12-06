@@ -166,7 +166,7 @@ load_instance_ownership() {
         fi
     done
     temporary=$(mktemp "${TMPDIR:-/tmp}/incus-ownership.XXXXXX") || return 1
-    if ! curl -fsSL "https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/instance_ownership.sh" -o "$temporary"; then
+    if ! curl -fsSL "https://raw.githubusercontent.com/cena520/incus/main/scripts/instance_ownership.sh" -o "$temporary"; then
         rm -f -- "$temporary"
         return 1
     fi
@@ -538,13 +538,13 @@ block_ports() {
 
 download_scripts() {
   if [ ! -f /usr/local/bin/ssh_bash.sh ]; then
-    curl -fsSLk https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/ssh_bash.sh -o /usr/local/bin/ssh_bash.sh || return 1
+    curl -fsSLk https://raw.githubusercontent.com/cena520/incus/main/scripts/ssh_bash.sh -o /usr/local/bin/ssh_bash.sh || return 1
     chmod 755 /usr/local/bin/ssh_bash.sh || return 1
     dos2unix /usr/local/bin/ssh_bash.sh || return 1
   fi
   cp /usr/local/bin/ssh_bash.sh /root || return 1
   if [ ! -f /usr/local/bin/config.sh ]; then
-    curl -fsSLk https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/config.sh -o /usr/local/bin/config.sh || return 1
+    curl -fsSLk https://raw.githubusercontent.com/cena520/incus/main/scripts/config.sh -o /usr/local/bin/config.sh || return 1
     chmod 755 /usr/local/bin/config.sh || return 1
     dos2unix /usr/local/bin/config.sh || return 1
   fi

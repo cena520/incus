@@ -15,7 +15,7 @@ load_instance_ownership() {
         fi
     done
     temporary=$(mktemp "${TMPDIR:-/tmp}/incus-ownership.XXXXXX") || return 1
-    if ! curl -fsSL "https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/instance_ownership.sh" -o "$temporary"; then
+    if ! curl -fsSL "https://raw.githubusercontent.com/cena520/incus/main/scripts/instance_ownership.sh" -o "$temporary"; then
         rm -f -- "$temporary"
         return 1
     fi
@@ -53,7 +53,7 @@ load_image_lookup() {
     done
     if command -v curl >/dev/null 2>&1; then
         helper="/tmp/incus_image_lookup_$$.sh"
-        if curl -fsSLk "${cdn_success_url:-}https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/image_lookup.sh" -o "$helper"; then
+        if curl -fsSLk "${cdn_success_url:-}https://raw.githubusercontent.com/cena520/incus/main/scripts/image_lookup.sh" -o "$helper"; then
             # shellcheck source=/dev/null
             . "$helper"
             rm -f "$helper"
@@ -146,32 +146,32 @@ pre_check() {
         apt-get install dos2unix -y
     fi
     if [ ! -f ssh_bash.sh ]; then
-        curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/ssh_bash.sh" -o ssh_bash.sh || exit 1
+        curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/cena520/incus/main/scripts/ssh_bash.sh" -o ssh_bash.sh || exit 1
         chmod 755 ssh_bash.sh
         dos2unix ssh_bash.sh
     fi
     if [ ! -f ssh_sh.sh ]; then
-        curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/ssh_sh.sh" -o ssh_sh.sh || exit 1
+        curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/cena520/incus/main/scripts/ssh_sh.sh" -o ssh_sh.sh || exit 1
         chmod 755 ssh_sh.sh
         dos2unix ssh_sh.sh
     fi
     if [ ! -f config.sh ]; then
-        curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/config.sh" -o config.sh || exit 1
+        curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/cena520/incus/main/scripts/config.sh" -o config.sh || exit 1
         chmod 755 config.sh
         dos2unix config.sh
     fi
     if [ ! -f buildct.sh ]; then
-        curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/buildct.sh" -o buildct.sh || exit 1
+        curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/cena520/incus/main/scripts/buildct.sh" -o buildct.sh || exit 1
         chmod 755 buildct.sh
         dos2unix buildct.sh
     fi
     if [ ! -f image_lookup.sh ]; then
-        curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/image_lookup.sh" -o image_lookup.sh || exit 1
+        curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/cena520/incus/main/scripts/image_lookup.sh" -o image_lookup.sh || exit 1
         chmod 755 image_lookup.sh
         dos2unix image_lookup.sh
     fi
     if [ ! -f build_ipv6_network.sh ]; then
-        curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/build_ipv6_network.sh" -o build_ipv6_network.sh || exit 1
+        curl -fsSLk "${cdn_success_url}https://raw.githubusercontent.com/cena520/incus/main/scripts/build_ipv6_network.sh" -o build_ipv6_network.sh || exit 1
         chmod 755 build_ipv6_network.sh
         dos2unix build_ipv6_network.sh
     fi

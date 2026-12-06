@@ -1693,15 +1693,15 @@ get_user_inputs() {
 
 download_preconfigured_files() {
     files=(
-        "https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/ssh_bash.sh"
-        "https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/ssh_sh.sh"
-        "https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/config.sh"
-        "https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/image_lookup.sh"
-        "https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/instance_ownership.sh"
-        "https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/buildct.sh"
-        "https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/buildvm.sh"
-        "https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/instance_ops.sh"
-        "https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/macvlan.sh"
+        "https://raw.githubusercontent.com/cena520/incus/main/scripts/ssh_bash.sh"
+        "https://raw.githubusercontent.com/cena520/incus/main/scripts/ssh_sh.sh"
+        "https://raw.githubusercontent.com/cena520/incus/main/scripts/config.sh"
+        "https://raw.githubusercontent.com/cena520/incus/main/scripts/image_lookup.sh"
+        "https://raw.githubusercontent.com/cena520/incus/main/scripts/instance_ownership.sh"
+        "https://raw.githubusercontent.com/cena520/incus/main/scripts/buildct.sh"
+        "https://raw.githubusercontent.com/cena520/incus/main/scripts/buildvm.sh"
+        "https://raw.githubusercontent.com/cena520/incus/main/scripts/instance_ops.sh"
+        "https://raw.githubusercontent.com/cena520/incus/main/scripts/macvlan.sh"
     )
     for file in "${files[@]}"; do
         filename=$(basename "$file")
@@ -1909,7 +1909,7 @@ install_dns_checker() {
     if [ ! -s /usr/local/bin/check-dns.sh ]; then
         local checker_tmp
         checker_tmp=$(mktemp /usr/local/bin/check-dns.sh.tmp.XXXXXX) || return 1
-        if ! wget "${cdn_success_url}https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/check-dns.sh" -O "$checker_tmp" || [ ! -s "$checker_tmp" ] || ! chmod +x "$checker_tmp" || ! mv -f -- "$checker_tmp" /usr/local/bin/check-dns.sh; then
+        if ! wget "${cdn_success_url}https://raw.githubusercontent.com/cena520/incus/main/scripts/check-dns.sh" -O "$checker_tmp" || [ ! -s "$checker_tmp" ] || ! chmod +x "$checker_tmp" || ! mv -f -- "$checker_tmp" /usr/local/bin/check-dns.sh; then
             rm -f -- "$checker_tmp"
             return 1
         fi
@@ -1919,7 +1919,7 @@ install_dns_checker() {
     if [ ! -s /etc/systemd/system/check-dns.service ]; then
         local service_tmp
         service_tmp=$(mktemp /etc/systemd/system/check-dns.service.tmp.XXXXXX) || return 1
-        if ! wget "${cdn_success_url}https://raw.githubusercontent.com/oneclickvirt/incus/main/scripts/check-dns.service" -O "$service_tmp" || [ ! -s "$service_tmp" ] || ! chmod +x "$service_tmp" || ! mv -f -- "$service_tmp" /etc/systemd/system/check-dns.service; then
+        if ! wget "${cdn_success_url}https://raw.githubusercontent.com/cena520/incus/main/scripts/check-dns.service" -O "$service_tmp" || [ ! -s "$service_tmp" ] || ! chmod +x "$service_tmp" || ! mv -f -- "$service_tmp" /etc/systemd/system/check-dns.service; then
             rm -f -- "$service_tmp"
             return 1
         fi
